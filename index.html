@@ -210,6 +210,7 @@ h2{margin:0 0 8px;font-size:20px;line-height:1.2}
     <section><h2>まわりで見えるもの</h2><ul class="spots" id="spots"></ul></section>
     <section><h2>変わりゆく街</h2><ul class="spots kouji" id="kouji"></ul>
       <p class="small">2026年11月時点で発表・報道されている内容です。工期や計画は変わることがあります。</p></section>
+    <section><h2 id="sgh">この区間で見えるもの</h2><ul class="spots" id="segs"></ul><p class="small">駅と駅のあいだの道から見える、都市計画・構造物・ユニバーサルデザインのネタです。</p></section>
     <section><h2 id="rth">次の駅への道</h2><div class="routes" id="routes"></div>
       <p class="small">道のおすすめは目安です。線路を渡れる場所は限られるので、徒歩ナビで道順を確かめながら歩いてください。</p></section>
     <section class="ask" id="ask" hidden>
@@ -217,6 +218,8 @@ h2{margin:0 0 8px;font-size:20px;line-height:1.2}
       <div class="chips" id="chips">
         <button data-q="この区間で見える建物や景色のうんちくを、もう少し教えて">うんちくをもっと</button>
         <button data-q="このあたりの地形の成り立ちや、坂・地名の由来をもっと教えて">地形・地名をもっと</button>
+        <button data-q="この区間で見られる交差点・信号・ガード・橋・踏切など、道路や鉄道の構造のマニアックな見どころを教えて">交差点・構造物</button>
+        <button data-q="この区間で見られるユニバーサルデザインやバリアフリーの工夫を教えて">UDの工夫</button>
         <button data-q="この区間で、ちょっと寄り道すると面白い場所は？">寄り道するなら</button>
         <button data-q="雨の日や暑い日に、この区間を歩きやすくするコツは？">雨・暑さ対策</button>
       </div>
@@ -234,6 +237,7 @@ h2{margin:0 0 8px;font-size:20px;line-height:1.2}
         <li>東京〜品川のあたりは、江戸時代の初めまでは海や入り江。埋め立ての歴史を知ると、平らな理由が分かります。</li>
         <li>正式な「山手線」は品川〜新宿〜田端だけ。田端〜東京は東北本線、東京〜品川は東海道本線の線路を走っています。</li>
         <li>いちばん短い駅間は西日暮里〜日暮里の約0.5km。</li>
+        <li>山手線の電車が通る踏切は、駒込〜田端の第二中里踏切ただ1つ。山手線のホームドアは2026年3月時点で新宿駅・渋谷駅にはまだありません。</li>
         <li>地図の「現在地」を押すとGPSで今いる場所を表示し、歩いている区間の駅に自動で切り替わります。駅の近く（約120m以内）を通ると到着も自動で記録されます。別の駅を自分で選ぶと自動切り替えは止まり、もう一度「現在地」を押すと戻ります。到着の記録はこの端末のブラウザに保存されます。</li>
         <li>「地図」ボタンで、国土地理院の淡色地図・色別標高図・線路のみを切り替えられます。標高図にすると台地と谷がよく分かります。</li>
         <li>地図の線路・駅の位置は Mini Tokyo 3D（MIT License、公共交通オープンデータセンターのデータを使用）のデータをもとに描いています。公園の形は目安です。</li>
@@ -302,9 +306,9 @@ const SP=[
 [9,"b","ホテル雅叙園東京",35.6322,139.7128,"館内の「百段階段」は東京都の有形文化財。豪華な装飾の部屋が並びます（企画展の時期に公開）。"],
 [10,"b","恵比寿ガーデンプレイス",35.6421,139.7136,"ビール工場の跡地にできた街。赤レンガ風の建物とヨーロッパ風の広場があります。"],
 [10,"r","恵比寿スカイウォーク",35.6445,139.7122,"駅の東口から続く屋根付きの動く歩道。雨の日に助かります。"],
-[11,"r","スクランブル交差点",35.6595,139.7003,"青信号のたびに四方八方から人が渡る、世界的に有名な交差点。上から眺めると面白さが倍増。"],
+[11,"r","スクランブル交差点",35.6595,139.7003,"全方向の車を止めて歩行者を一斉に渡らせる「歩車分離式」信号の代表格。青信号のたびに四方八方から人が渡る、世界的に有名な交差点です。上から眺めると面白さが倍増。"],
 [11,"h","忠犬ハチ公像",35.6591,139.7006,"今の像は2代目（1948年）。初代は戦争中の金属供出で失われました。"],
-[11,"v","MIYASHITA PARK",35.6620,139.7022,"屋上が公園になった商業施設。線路と並んで約330m続き、電車を眺めながら歩けます。"],
+[11,"v","MIYASHITA PARK",35.6620,139.7022,"1966年、駐車場の上につくられた東京初の屋上公園がルーツ。2020年に「立体都市公園制度」を使って、公園・商業施設・ホテルが重なる施設に建て替えられました。線路と並んで約330m続き、電車を眺めながら歩けます。"],
 [12,"v","明治神宮の大鳥居",35.6697,139.7010,"鳥居をくぐると一気に森の静けさ。人の手で植えた森が100年かけて育ちました。"],
 [12,"r","竹下通り",35.6713,139.7045,"約350mの若者の通り。週末はかなり混むので、急ぐときは避けて。"],
 [12,"r","表参道のケヤキ並木",35.6680,139.7070,"明治神宮の参道として整えられた道。広い歩道とケヤキ並木が続きます。"],
@@ -361,7 +365,33 @@ const SP=[
 [26,"c","東京文化会館",35.7133,139.7757,"1961年開館、前川國男設計のホール。大規模改修のため2026年5月から全館休館中で、2028年度中まで（予定）閉まっています。外観は公園から見られます。",2,"https://www.gotokyo.org/jp/spot/859/index.html"],
 [28,"c","外神田一丁目南部地区",35.6990,139.7718,"万世橋のたもとの再開発。神田川を一部広げて防災船着場もつくる計画で、2024年3月に都市計画が決まりました。",1,"https://www.toshiseibi.metro.tokyo.lg.jp/machizukuri/shigaichi_seibi/sai-kai/saikaihatsu/chiyoda_01_25"],
 [28,"c","秋葉原UDX",35.7002,139.7728,"2006年開業の複合ビル。商業ゾーンが2026年12月10日に開業以来初めての大規模リニューアルでオープンします。",3,"https://travel.watch.impress.co.jp/docs/news/2146816.html"],
-[29,"c","内神田一丁目地区",35.6893,139.7683,"日本橋川沿いの再開発。川に背を向けていた建物を建て替え、大手町側へ渡る人道橋と一体で水辺の広場をつくります。",0,"https://www.toshiseibi.metro.tokyo.lg.jp/machizukuri/shigaichi_seibi/sai-kai/saikaihatsu/ootemati_1_18"]];
+[29,"c","内神田一丁目地区",35.6893,139.7683,"日本橋川沿いの再開発。川に背を向けていた建物を建て替え、大手町側へ渡る人道橋と一体で水辺の広場をつくります。",0,"https://www.toshiseibi.metro.tokyo.lg.jp/machizukuri/shigaichi_seibi/sai-kai/saikaihatsu/ootemati_1_18"],
+/* 区間（駅と駅のあいだ）のネタ：駅番号=100+区間番号（区間k＝駅kと駅k+1のあいだ） */
+[100,"u","丸の内の「31mライン」",35.6790,139.7640,"大正時代の法律による高さ制限「百尺（約31m）」でそろっていた丸の内のビル街。今の超高層ビルも、高さ31m以下の部分は道路に沿って壁面を連ねる決まりがあり、昔のスカイラインを受け継いでいます。ビルの途中で外壁が奥に下がる高さに注目。",null,"https://www.toshiseibi.metro.tokyo.lg.jp/bosai/pdf/kushi_data_14.pdf"],
+[100,"u","「空を売った」東京駅",35.6806,139.7662,"丸の内駅舎の上空で使っていない容積率を、周りのビル（新丸ビルや東京ビルなど）に移せる「特例容積率適用区域制度」をつくり、その売却益で駅舎を復原しました。駅舎が低いまま残り、周りが超高層になっている理由がこれです。",null,"https://trafficnews.jp/post/123553"],
+[101,"c","KK線（東京高速道路）の跡",35.6703,139.7620,"ビルの屋上を走っていた高速道路・KK線は2025年4月5日に廃止。高架を歩行者の空中回廊「Tokyo Sky Corridor」に生まれ変わらせる計画が進み、イベントで開放されることもあります。土橋〜西銀座では線路のすぐ横を通っていました。",1,"https://www.metro.tokyo.lg.jp/information/press/2025/02/2025021419"],
+[102,"u","汐留の高層ビル群と「風の道」",35.6620,139.7612,"貨物駅の跡地に建ち並んだ汐留の超高層ビル群は、海からの風をさえぎってヒートアイランドを強めるのでは、と研究や議論の対象になりました。新橋側から見ると壁のように連なっています。",null,"https://www.kenken.go.jp/japanese/research/lecture/h18/text/03.pdf"],
+[102,"x","新銭座架道橋",35.6592,139.7574,"線路をくぐる天井の低いガード。中には古い煉瓦の壁が残り、背の高い車は通れません。",null,"https://trafficnews.jp/post/94059"],
+[103,"d","GREEN WALK",35.6538,139.7603,"BLUE FRONT SHIBAURAの完成に合わせて開通した、浜松町駅と芝浦エリアをつなぐ歩行者の通り道。",null,"https://travel.watch.impress.co.jp/docs/news/1667881.html"],
+[104,"x","札の辻交差点",35.6490,139.7453,"江戸時代に幕府のお触れ書き（高札）を掲げた「札の辻」が名前の由来。第一京浜の大きな交差点で、高輪の工事で車が通れなくなった道の迂回先にもなっています。",null,"https://www.city.minato.tokyo.jp/dobokukeikaku/takanawabasikadoukyou_tuukoudome.html"],
+[104,"x","提灯殺しのガード（高輪橋架道橋）",35.6392,139.7413,"高さ制限わずか1.5m。タクシー屋根の表示灯（提灯）がぶつかることからこの名が付きました。明治の線路は海の上の築堤で、船を通す橋だった名残で天井が低いといわれます。2020年から車は通行止め（2032年3月末まで予定）で、北側に新しい「第二東西連絡道路」を建設中。歩行者の通路は工事に合わせて切り替わります。",null,"https://trafficnews.jp/post/94059"],
+[106,"x","八ツ山橋",35.6236,139.7405,"鉄道が開業した1872年に架けられたといわれる、線路をまたぐ橋の草分け。映画『ゴジラ』で怪獣が上陸した場所としても有名です。すぐ横の京急の新しい鉄橋は2026年2月に架けられたばかり。",null,"https://www.metro.tokyo.lg.jp/information/press/2026/02/2026022506"],
+[106,"x","品川第一踏切（八ツ山通り）",35.6228,139.7398,"京急線の踏切で、ピーク時は1時間のうち47分も遮断機が下りる「開かずの踏切」。京急線を高架化・地平化する工事で、2029年度末までの解消をめざしています。",null,"https://tetsudo-ch.com/12994183.html"],
+[107,"u","大崎駅の歩行者デッキ網",35.6192,139.7276,"大崎駅のまわりは、改札からまわりのビルまで地面に下りずに歩ける歩行者デッキでつながっています。工場地帯から生まれ変わった再開発の街ならではの景色です。",null,"https://www.toshiseibi.metro.tokyo.lg.jp/machizukuri/shigaichi_seibi/sai-kai/saikaihatsu/oosakigun_20_09"],
+[109,"x","山手貨物線の長者丸踏切",35.6402,139.7138,"埼京線や湘南新宿ラインが走る「山手貨物線」に残る踏切（おおよその位置）。山手貨物線の踏切は代々木〜原宿にも2か所あります。山手線の電車が通る踏切は、駒込〜田端の第二中里踏切だけです。",null,"https://tabi-mag.jp/tk1200/"],
+[110,"x","東横線の線路跡「渋谷リバーストリート」",35.6545,139.7046,"2013年に東横線が地下化され、渋谷川沿いの高架の線路跡が約600mの遊歩道に。渋谷ストリームのデッキには、旧渋谷駅の「かまぼこ屋根」を模した装飾とレールの模様が残されています。",null,"https://tabi-mag.jp/tk1481/"],
+[111,"d","渋谷の「アーバン・コア」",35.6588,139.7036,"谷底の渋谷駅と、まわりの高台や地下鉄のあいだを縦につなぐエスカレーター・エレベーターの吹き抜け。大きな高低差を誰でも移動しやすくする仕組みで、ヒカリエや渋谷サクラステージなどに設けられています。なお山手線のホームドアは、新宿駅・渋谷駅にはまだありません（2026年3月時点）。",null,"https://www.tetsudo.com/column/1526/"],
+[112,"h","原宿駅の宮廷ホーム",35.6731,139.7019,"原宿駅の約200m代々木寄りにある皇室専用ホーム（正式名は原宿駅側部乗降場）。大正天皇の療養のため、人目につかずに乗り降りできるよう造られました。2001年を最後に使われていませんが、今も残っています。",null,"https://trafficnews.jp/post/92484"],
+[112,"d","原宿駅の2つのホーム",35.6707,139.7031,"2020年3月の新駅舎開業で、初詣用だった臨時ホームを外回り専用の常設ホームに改修。ホームが内回り・外回りに分かれ、混雑が大きく和らぎました。",null,"https://www.excite.co.jp/news/article/Trafficnews_92484"],
+[112,"x","山手貨物線の2つの踏切",35.6790,139.7022,"代々木〜原宿のあいだには、埼京線などが走る山手貨物線の「厩道踏切」「青山街道踏切」が残っています（おおよその位置）。",null,"https://tabi-mag.jp/tk1200/"],
+[113,"d","新宿駅の東西自由通路と西口広場",35.6906,139.7010,"2020年7月、改札を通らずに駅の東西を行き来できる自由通路が開通。2025年9月からは西口の駅前広場で車の南北の通り抜けをやめ、人が東西に歩きやすい形に変わりました。",null,"https://www.watch.impress.co.jp/docs/topic/1465198.html"],
+[115,"h","戸山ヶ原",35.7062,139.7045,"新大久保〜高田馬場の線路の両側は、かつて「戸山ヶ原」と呼ばれた原っぱ。尾張徳川家の下屋敷が明治に陸軍用地となり、陸軍戸山学校などが置かれました。",null,"https://gendai.media/articles/-/135228"],
+[116,"b","ガード下の手塚治虫壁画",35.7131,139.7043,"早稲田口の高架下に、手塚治虫のキャラクターで高田馬場の歴史や文化を描いた壁画があります。手塚プロダクションがあり、アトムが高田馬場生まれの設定であることにちなみます。",null,"https://san-tatsu.jp/collects/522189/"],
+[117,"x","びっくりガード",35.7276,139.7104,"池袋駅の南端で、山手線・埼京線・湘南新宿ライン・西武池袋線の線路の下を道路がくぐるガード。名前は電車の音に人々がびっくりしたことからといわれます。2020年3月には上空に東西をつなぐ歩行者デッキが完成。2005年までは池袋〜目白間にも山手線の踏切がありました。",null,"https://www.city.toshima.lg.jp/documents/45582/2-5-5.pdf"],
+[121,"x","第二中里踏切",35.7369,139.7523,"山手線の電車が通る唯一の踏切（1925年誕生）。駒込駅から東へ約400mで、北側を山手線、南側を山手貨物線が通ります。田端寄りに建設される跨線橋が完成すると廃止の予定で、これがなくなると山手線は完全に立体化されます。見られるのは今のうち。",null,"https://bunshun.jp/articles/-/41909"],
+[123,"x","道灌山通りの切り通し",35.7317,139.7662,"上野台地と道灌山がわずかにつながっていた細い尾根を切り崩して通した道。江戸時代にはすでに切り通しだったといわれます。西日暮里駅のホームからも両側の崖が見えます。",null,"https://san-tatsu.jp/articles/520066/"],
+[125,"d","上野駅公園口の移設",35.7150,139.7744,"2020年3月、公園口改札を約100m北へ移設。改札前の道路をロータリーにして歩行者広場をつくり、改札を出てから横断歩道を渡らずに上野公園へ入れるようになりました。",null,"https://travel.watch.impress.co.jp/docs/news/1236335.html"],
+[128,"x","神田の二重高架（上野東京ライン）",35.6938,139.7718,"神田駅の東側では、東北新幹線の高架の真上にもう一段高架を重ねて上野東京ライン（2015年開業）を通しています。約600mの重層部の前後は33‰の急勾配。この工事でできた急坂は「神田坂」とも呼ばれます。",null,"https://gendai.media/articles/-/41398"]];
 const STAT=["建設中","計画中","閉館・休館","新しく開業","延期"];
 /* 区間（外回り向き i→i+1）：おもしろい道, 歩きやすい道, 便利な道, 高低差 0平ら 1ゆるい坂 2坂が多い */
 const RT=[
@@ -397,7 +427,7 @@ const RT=[
 ["神田のガード下から丸の内へ","高架沿いの道","雨なら大手町・丸の内の地下通路も使える",0]];
 const SLOPE=["平ら","ゆるい坂あり","坂が多い"];
 const TER={L:["低地・埋め立て地","#3d8fd6"],V:["谷・谷底","#17a2a2"],E:["台地のへり・崖下","#d39a17"],P:["台地の上","#a35a2e"]};
-const CAT={b:["建物","#2f6bd6"],r:["道","#c96d12"],v:["景色","#1b8f62"],h:["歴史","#8a4fc7"],c:["工事・計画","#f2b705"]};
+const CAT={b:["建物","#2f6bd6"],r:["道","#c96d12"],v:["景色","#1b8f62"],h:["歴史","#8a4fc7"],c:["工事・計画","#f2b705"],u:["都市計画","#c2347a"],x:["構造物","#3b4654"],d:["UD・バリアフリー","#0a8fb0"]};
 const PARK=[["皇居",35.6852,139.7528,.85,.75],["新宿御苑",35.6852,139.7100,.55,.35],["明治神宮",35.6764,139.6993,.5,.75],["上野公園",35.7160,139.7735,.35,.45],["六義園",35.7330,139.7465,.2,.18],["芝公園",35.6560,139.7490,.2,.3]];
 
 const RAW=JSON.parse(document.getElementById("rails").textContent);
@@ -416,9 +446,9 @@ const YI=stP.map(p=>{let bi=0,bd=1e9;YL.forEach((q,i)=>{const d=near2(p,q);if(d<
 const NY=YL.length,CW=((YI[1]-YI[0]+NY)%NY)<NY/2?1:-1;
 const store={get(k,d){try{const v=localStorage.getItem("ymw-"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ymw-"+k,JSON.stringify(v))}catch(e){}}};
 let cur=store.get("cur",0),dir=store.get("dir",1),pick=-1,terr=store.get("terr",false);
-const visited=new Set(store.get("vis",[])),cats=new Set(["b","r","v","h","c"]);
+const visited=new Set(store.get("vis",[])),cats=new Set(["b","r","v","h","c","u","x","d"]);
 const $=id=>document.getElementById(id);
-const nx=i=>(i+dir+30)%30,pv=i=>(i-dir+30)%30;
+const nx=i=>(i+dir+30)%30,pv=i=>(i-dir+30)%30,cseg=()=>100+(dir===1?cur:nx(cur)),mine=s=>s[0]===cur||s[0]===cseg();
 const jy=i=>String(i===0?1:31-i).padStart(2,"0");
 function km(a,b){const t=Math.PI/180,dl=(b[3]-a[3])*t,dn=(b[4]-a[4])*t,x=Math.sin(dl/2)**2+Math.cos(a[3]*t)*Math.cos(b[3]*t)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))}
 const gq=(la,ln)=>"https://www.google.com/maps/search/?api=1&query="+la+","+ln;
@@ -531,7 +561,7 @@ function layout(now){
   const cx=W/2,cy=H/2,obs=OBST(),cand=[];
   const sp=S(stP[cur]);
   if(v.k>=90&&sp[0]>-40&&sp[0]<W+40&&sp[1]>-40&&sp[1]<H+40){const o=board("st");if(!o.card.innerHTML)stationCard();cand.push({o,px:sp[0],py:sp[1],pri:-1e4})}
-  if(v.k>=60)SP.forEach((s,i)=>{if(!cats.has(s[1]))return;const[px,py]=S(spP[i]);if(px<4||py<4||px>W-4||py>H-4)return;const o=board("p"+i),d=Math.hypot(px-cx,py-cy);cand.push({o,px,py,pri:d-(o.on?50:0)-(s[0]===cur?40:0)})});
+  if(v.k>=60)SP.forEach((s,i)=>{if(!cats.has(s[1]))return;const[px,py]=S(spP[i]);if(px<4||py<4||px>W-4||py>H-4)return;const o=board("p"+i),d=Math.hypot(px-cx,py-cy);cand.push({o,px,py,pri:d-(o.on?50:0)-(mine(s)?40:0)})});
   cand.sort((a,b)=>a.pri-b.pri);
   const placed=[],pts=cand.map(c=>[c.px-9,c.py-9,18,18]),used=new Set();if(typeof me!=="undefined"&&me){const m=S(me.p);pts.push([m[0]-16,m[1]-16,32,32])}let n=0;
   for(const c of cand){const o=c.o;if(!o.h)o.h=o.card.offsetHeight||70;
@@ -554,7 +584,7 @@ function render(){
     let q=still.matches?1:Math.max(0,Math.min(1,(now-o.t0)/220));if(q<1)anim=true;const ex=o.px+(ax-o.px)*q,ey=o.py+(ay-o.py)*q;
     if(q>0)h+='<line class="lead" x1="'+f(o.px)+'" y1="'+f(o.py)+'" x2="'+f(ex)+'" y2="'+f(ey)+'"/>'+(q>=1?'<circle class="leadDot" cx="'+f(ax)+'" cy="'+f(ay)+'" r="2.5"/>':"")}
   const all=v.k>=90;
-  SP.forEach((s,i)=>{if(!cats.has(s[1])||(!all&&s[0]!==cur))return;const[x,y]=S(spP[i]);if(x<-30||y<-30||x>W+30||y>H+30)return;const on=i===pick,op=used.has("p"+i);
+  SP.forEach((s,i)=>{if(!cats.has(s[1])||(!all&&!mine(s)))return;const[x,y]=S(spP[i]);if(x<-30||y<-30||x>W+30||y>H+30)return;const on=i===pick,op=used.has("p"+i);
     const r=on?9:op?7.5:6;const mk=s[1]==="c"?'<rect class="kq" x="'+f(x-r*.8)+'" y="'+f(y-r*.8)+'" width="'+f(r*1.6)+'" height="'+f(r*1.6)+'" transform="rotate(45 '+f(x)+" "+f(y)+')" fill="'+CAT.c[1]+'"/>':'<circle class="mk" cx="'+f(x)+'" cy="'+f(y)+'" r="'+r+'" fill="'+CAT[s[1]][1]+'"/>';
     h+='<g class="sp'+(on?" on":"")+(op?" op":"")+'" data-p="'+i+'"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="16" fill="transparent"/>'+mk+'</g>'});
   const near=new Set([cur,nx(cur),pv(cur)]);
@@ -604,7 +634,7 @@ function showSpot(i,center){pick=i;const s=SP[i];
   pop.hidden=false;pop.querySelector(".x").onclick=()=>{pop.hidden=true;pick=-1;req();markList()};
   if(center){const p=spP[i];flyTo({cx:p[0],cy:p[1]+60/Math.max(v.k,200),k:Math.max(v.k,200)})}else req();
   markList()}
-function markList(){document.querySelectorAll("#spots li,#kouji li").forEach(li=>li.classList.toggle("on",+li.dataset.i===pick))}
+function markList(){document.querySelectorAll("#spots li,#kouji li,#segs li").forEach(li=>li.classList.toggle("on",+li.dataset.i===pick))}
 
 /* ---------- panel ---------- */
 function slopeIcon(n){const pts=["2,22 40,22","2,22 20,16 40,22","2,22 12,8 22,20 32,6 40,22"][n];
@@ -627,6 +657,7 @@ function panel(){
   $("spots").innerHTML=mine.filter(([x])=>x[1]!=="c").map(([x,i])=>item(x,i)).join("");
   const k=mine.filter(([x])=>x[1]==="c");
   $("kouji").innerHTML=k.length?k.map(([x,i])=>item(x,i)).join(""):'<li><p class="empty">この駅のまわりで大きな工事・計画の情報は、まだ入れていません。</p></li>';
+  const sgl=SP.map((x,i)=>[x,i]).filter(([x])=>x[0]===cseg());$("sgh").textContent=s[0]+" → "+ST[n][0]+" のあいだで見えるもの";$("segs").innerHTML=sgl.length?sgl.map(([x,i])=>item(x,i)).join(""):'<li><p class="empty">この区間のネタはまだ入れていません。駅のまわりの情報や「Claudeにもっと聞く」も使ってみてください。</p></li>';
   $("rth").textContent=s[0]+" → "+ST[n][0]+" の道";
   $("routes").innerHTML='<div class="slope">'+slopeIcon(r[3])+'高低差：'+SLOPE[r[3]]+'</div>'+[["おもしろい道",r[0]],["歩きやすい道",r[1]],["便利な道",r[2]]].map(q=>'<div class="rt"><b>'+q[0]+'</b><span>'+q[1]+'</span></div>').join("");
   $("aa").textContent="";stationCard();ticks();jump();markList()}
